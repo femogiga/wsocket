@@ -1,7 +1,30 @@
-
-
-*,*::after,*::before{
+*,
+*::after,
+*::before {
     box-sizing: border-box;
-    margin:0;
+    margin: 0;
     padding: 0;
 }
+
+:root {
+    --textLoc: -3rem
+}
+
+
+/* @keyframes appear {
+    from {
+        transform: translateY(--textLoc);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(2rem);
+        opacity: 1
+    }
+}
+
+.score {
+    /* transform: translateY(var(--textLoc)); */
+    /* opacity:0; */
+    animation: appear 3000ms ease-in-out
+} */

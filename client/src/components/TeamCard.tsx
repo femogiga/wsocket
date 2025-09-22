@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { motion, AnimatePresence } from 'motion/react';
 const TeamCard = ({ teamName, teamScore, src }) => {
   return (
     <div
@@ -31,15 +31,28 @@ const TeamCard = ({ teamName, teamScore, src }) => {
           }
           style={{ width: '50%', aspectRatio: '1', objectFit: 'cover' }}
         />
-        <p
-          style={{
-            fontSize: '1.8rem',
-            fontWeight: 'bold',
-            width: '50%',
-            textAlign: 'center',
-          }}>
-          {teamScore}
-        </p>
+        <AnimatePresence mode='wait'>
+          <motion.p
+            key={teamScore}
+            initial={{ opacity: 0, y: -30, overflow: 'hidden' }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+
+              transition: { duration: 0.5 },
+            }}
+            exit={{ opacity: 0, scale: 0, x: [0, -8, 8, 0] }}
+            className='score'
+            style={{
+              fontSize: '1.8rem',
+              fontWeight: 'bold',
+              width: '50%',
+              textAlign: 'center',
+            }}>
+            {teamScore}
+          </motion.p>
+        </AnimatePresence>
       </div>
     </div>
   );

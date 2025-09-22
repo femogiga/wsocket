@@ -4,6 +4,8 @@ import WebSocket, { WebSocketServer } from 'ws'
 import sqlite from 'node:sqlite'
 import { DatabaseSync } from 'node:sqlite'
 import { DB } from './db/sqllite.ts'
+import { v4 as uuidv4 } from 'uuid';
+
 
 // const database = new DatabaseSync(':memory:');
 
@@ -84,9 +86,15 @@ const server = http.createServer(app)
 const wss = new WebSocketServer({ server })
 app.use(express.json());
 
+const users = new Map()
+
 wss.on('connection', (ws) => {
-    console.log('Welcome')
+    const user = uuidv4()
+    users.set(user,user)
+    console.log('Welcome ' + user)
     // ws.send('Welcome')
+    ws.user = user
+    console.log('user====>',ws.user)
     ws.on('message', (message) => {
         let msg = JSON.parse(message.toString())
         switch (msg.type) {
@@ -115,16 +123,19 @@ wss.on('connection', (ws) => {
 
 
         }
+        console.log(users)
+
     })
 
     ws.on('error', (err) => {
         ws.send('error')
     })
-    ws.on('close',()=> {
+    ws.on('close', () => {
         console.log('closed')
+        users.delete(ws.user)
+        ws.close()
     })
 })
-
 
 
 
